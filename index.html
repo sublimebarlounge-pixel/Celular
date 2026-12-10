@@ -1,146 +1,436 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cardápio - Umaresenha</title>
-<style>
-  body { font-family: Arial, sans-serif; background: #111; color: #eee; margin: 0; padding: 20px; }
-  h1 { text-align: center; color: #f5c518; }
-  h2 { color: #f5c518; border-bottom: 2px solid #f5c518; padding-bottom: 5px; margin-top: 40px; }
-  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-  th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid #333; }
-  th { background: #222; color: #f5c518; }
-  .obs { font-size: 0.85em; color: #aaa; margin-top: 4px; }
-  .preco { text-align: right; white-space: nowrap; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio - Sublime Bar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      font-family: 'DM Sans', sans-serif; 
+      background-color: #f8fafc; 
+      color: #1e293b; 
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .brand-color { color: #1a9b8f; }
+    .bg-brand { background-color: #1a9b8f; }
+    .border-brand { border-color: #1a9b8f; }
+    .text-gold { color: #d4af37; }
+    .border-gold { border-color: #d4af37; }
+
+    /* Ajustes para impressão */
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff !important; }
+      .page-break { page-break-before: always; }
+      .card-box { break-inside: avoid; }
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen pb-12">
 
-<h1>Cardápio Umaresenha</h1>
+  <!-- Cabeçalho otimizado para mobile -->
+  <header class="relative h-44 sm:h-64 bg-slate-900 text-white flex items-center justify-center overflow-hidden mb-6 shadow-md">
+    <div class="absolute inset-0 bg-gradient-to-r from-teal-900/80 to-slate-900/90 z-10"></div>
+    <div class="relative z-20 text-center px-5">
+      <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-wide text-white mb-1">SUBLIME BAR</h1>
+      <p class="text-teal-200 text-sm sm:text-base font-medium tracking-wider uppercase">Sua melhor noite é aqui</p>
+      <div class="w-14 h-1 bg-teal-400 mx-auto mt-3 rounded-full"></div>
+    </div>
+  </header>
 
-<h2>WHISKY</h2>
-<table>
-  <tr><th>Rótulo</th><th>Combo*</th><th>Dose</th></tr>
-  <tr><td>Gold Label</td><td class="preco">600,00</td><td class="preco">-</td></tr>
-  <tr><td>Buchanan's</td><td class="preco">450,00</td><td class="preco">-</td></tr>
-  <tr><td>Black Label</td><td class="preco">450,00</td><td class="preco">65,00</td></tr>
-  <tr><td>Jack Daniel's</td><td class="preco">400,00</td><td class="preco">55,00</td></tr>
-  <tr><td>Red Label</td><td class="preco">300,00</td><td class="preco">40,00</td></tr>
-</table>
-<p class="obs">*Combos acompanham 4 Red Bull + 4 Gelo de Coco</p>
+  <!-- Conteúdo do Cardápio -->
+  <main class="max-w-3xl mx-auto px-4 space-y-8">
 
-<h2>GIN</h2>
-<table>
-  <tr><th>Rótulo</th><th>Combo*</th><th>Dose</th></tr>
-  <tr><td>Tanqueray B/Nova</td><td class="preco">400,00</td><td class="preco">60,00</td></tr>
-  <tr><td>Tanqueray Royal</td><td class="preco">360,00</td><td class="preco">-</td></tr>
-  <tr><td>Tanqueray Tradicional</td><td class="preco">380,00</td><td class="preco">50,00</td></tr>
-  <tr><td>Beefeater Pink</td><td class="preco">370,00</td><td class="preco">-</td></tr>
-  <tr><td>Beefeater</td><td class="preco">360,00</td><td class="preco">40,00</td></tr>
-</table>
-<p class="obs">*Combos acompanham 4 Red Bull + 4 Gelo de Coco</p>
+    <!-- 1 - DRINKS ESPECIAIS -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">DRINKS ESPECIAIS</h2>
+      <div class="space-y-4">
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Strawberry Gin</span><p class="text-sm text-slate-500 mt-1">Gin Tanqueray, morango, limão, tônica</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 39,90</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">G-Mint</span><p class="text-sm text-slate-500 mt-1">Gin Tanqueray, abacaxi, xarope de menta, limão, tônica</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 41,90</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Serenata de Morango</span><p class="text-sm text-slate-500 mt-1">Gin, morango, leite condensado, limão, ice de limão</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 42,90</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Serenata de Maracujá</span><p class="text-sm text-slate-500 mt-1">Gin, maracujá, leite condensado, laranja, ice de limão</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 42,90</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Sublime Ice</span><p class="text-sm text-slate-500 mt-1">Gin Tanqueray, morango, limão, grenadine, Sprite, espuma de limão-siciliano</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 43,90</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Purple Rain</span><p class="text-sm text-slate-500 mt-1">Vodka, blue curaçao, limão, grenadine</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 37,00</span>
+        </div>
+        <div class="flex justify-between items-start">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Caipirona</span><p class="text-sm text-slate-500 mt-1">Cachaça, limão, açúcar, Corona</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 38,00</span>
+        </div>
+      </div>
+    </section>
 
-<h2>VODKA</h2>
-<table>
-  <tr><th>Rótulo</th><th>Combo*</th><th>Dose</th></tr>
-  <tr><td>Ciroc Red Barry</td><td class="preco">450,00</td><td class="preco">60,00</td></tr>
-  <tr><td>Grey Goose</td><td class="preco">380,00</td><td class="preco">-</td></tr>
-  <tr><td>Absolut Tradicional</td><td class="preco">280,00</td><td class="preco">-</td></tr>
-</table>
-<p class="obs">*Combos acompanham 4 Red Bull + 4 Gelo de Coco</p>
+    <!-- 2 - CAIPIRINHAS (Com scroll aprimorado) -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <div class="flex justify-between items-center mb-2">
+        <h2 class="font-display text-2xl font-bold brand-color border-b-2 border-teal-500 pb-2 mb-0">CAIPIRINHAS</h2>
+        <span class="text-xs text-slate-400 font-medium animate-pulse hidden sm:inline-block">← Deslize →</span>
+      </div>
+      <p class="text-sm text-slate-500 mb-4 flex items-center gap-2 font-medium"><span class="text-xl">🍸</span> <span>Vodka Smirnoff + R$ 2,00 (adicional)</span></p>
+      
+      <div class="overflow-x-auto pb-4 rounded-lg scroll-smooth touch-pan-x" style="-webkit-overflow-scrolling: touch;">
+        <div class="flex justify-between items-center mb-2 sm:hidden">
+          <span class="text-[10px] text-slate-400 uppercase tracking-wider">Arraste para o lado →</span>
+        </div>
+        <table class="w-full text-base text-left table-fixed min-w-[380px]">
+          <thead>
+            <tr class="border-b-2 border-slate-200 text-sm text-slate-600 font-bold uppercase tracking-wider">
+              <th class="pb-3 w-[35%]">Sabor</th>
+              <th class="pb-3 text-center brand-color w-[22%]">Cachaça</th>
+              <th class="pb-3 text-center brand-color w-[22%]">Saquê</th>
+              <th class="pb-3 text-center brand-color w-[21%]">Vodka</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 font-medium text-slate-700">
+            <tr>
+              <td class="py-3.5 font-bold text-slate-800">Limão</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 29,99</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 31,99</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 30,99 🍸</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 font-bold text-slate-800">Limão com Morango</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 29,99</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 31,99</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 30,99 🍸</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 font-bold text-slate-800">Morango</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 29,99</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 31,99</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 30,99 🍸</td>
+            </tr>
+            <tr>
+              <td class="py-3.5 font-bold text-slate-800">Maracujá</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 31,00</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 33,00</td>
+              <td class="py-3.5 text-center whitespace-nowrap">R$ 32,00 🍸</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-<h2>LICOR</h2>
-<table>
-  <tr><th>Rótulo</th><th>Garrafa</th><th>Dose</th></tr>
-  <tr><td>Licor 43</td><td class="preco">250,00</td><td class="preco">35,00</td></tr>
-  <tr><td>Ballena</td><td class="preco">230,00</td><td class="preco">30,00</td></tr>
-  <tr><td>Campari</td><td class="preco">180,00 (laranja/jarra)</td><td class="preco">-</td></tr>
-</table>
+    <!-- 3 - GIN & TÔNICA -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">GIN &amp; TÔNICA</h2>
+      <div class="space-y-4">
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Gin Tônica Clássico</span><p class="text-sm text-slate-500 mt-1">Gin Tanqueray, água tônica, laranja</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 36,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Gin Tropical</span><p class="text-sm text-slate-500 mt-1">Gin Tanqueray, laranja, Red Bull Tropical</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 42,00</span>
+        </div>
+        <div class="flex justify-between items-start">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Gin Melancita</span><p class="text-sm text-slate-500 mt-1">Gin Tanqueray, morango, Red Bull Melancia</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 42,00</span>
+        </div>
+      </div>
+    </section>
 
-<h2>DRINKS ESPECIAIS</h2>
-<table>
-  <tr><td>Strawberry Gin</td><td class="preco">R$ 39,90</td></tr>
-  <tr><td>Gin Tanqueray, morango, limão, tônica</td><td></td></tr>
-  <tr><td>G-Mint</td><td class="preco">R$ 41,90</td></tr>
-  <tr><td>Gin Tanqueray, abacaxi, menta, limão, tônica</td><td></td></tr>
-  <tr><td>Serenata de Morango</td><td class="preco">R$ 42,90</td></tr>
-  <tr><td>Gin, morango, leite condensado, limão, ice</td><td></td></tr>
-  <tr><td>Serenata de Maracujá</td><td class="preco">R$ 42,90</td></tr>
-  <tr><td>Gin, maracujá, leite condensado, laranja, ice</td><td></td></tr>
-  <tr><td>Sublime Ice</td><td class="preco">R$ 43,90</td></tr>
-  <tr><td>Gin Tanqueray, limão, grenadine, Sprite, espuma</td><td></td></tr>
-  <tr><td>Purple Rain</td><td class="preco">R$ 37,00</td></tr>
-  <tr><td>Vodka, blue curaçao, limão, grenadine</td><td></td></tr>
-  <tr><td>Caipirona</td><td class="preco">R$ 38,00</td></tr>
-  <tr><td>Cachaça, limão, açúcar, Corona</td><td></td></tr>
-</table>
+    <!-- 4 - CERVEJAS E BALDES -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-8">
+      <div>
+        <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">CERVEJAS</h2>
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-bold text-slate-700 text-sm uppercase tracking-wider bg-slate-50 inline-block px-4 py-2 rounded-md mb-4">GARRAFA 600ML</h3>
+            <div class="space-y-3 text-base">
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-medium text-slate-800 pr-4">Heineken</span>
+                <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 19,00</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-medium text-slate-800 pr-4">Original</span>
+                <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 17,00</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-medium text-slate-800 pr-4">Amstel</span>
+                <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 15,00</span>
+              </div>
+            </div>
+          </div>
 
-<h2>CAIPIRINHAS</h2>
-<table>
-  <tr><th>Sabor</th><th>Cachaça</th><th>Saquê</th><th>Vodka</th></tr>
-  <tr><td>Limão</td><td class="preco">29,99</td><td class="preco">31,99</td><td class="preco">30,99</td></tr>
-  <tr><td>Limão c/ Morango</td><td class="preco">29,99</td><td class="preco">31,98</td><td class="preco">30,99</td></tr>
-  <tr><td>Morango</td><td class="preco">29,99</td><td class="preco">31,99</td><td class="preco">30,99</td></tr>
-  <tr><td>Maracujá</td><td class="preco">31,00</td><td class="preco">33,00</td><td class="preco">32,00</td></tr>
-</table>
-<p class="obs">*Adicional Vodka Smirnoff: + R$ 2,00</p>
+          <div>
+            <h3 class="font-bold text-slate-700 text-sm uppercase tracking-wider bg-slate-50 inline-block px-4 py-2 rounded-md mb-4">LONG NECK</h3>
+            <div class="space-y-3 text-base">
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-medium text-slate-800 pr-4">Corona</span>
+                <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 14,99</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-medium text-slate-800 pr-4">Corona Zero</span>
+                <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 14,99</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-medium text-slate-800 pr-4">Heineken</span>
+                <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 13,99</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="font-medium text-slate-800 pr-4">Heineken Zero</span>
+                <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 13,99</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-<h2>CERVEJAS LONG NECK</h2>
-<table>
-  <tr><td>Heineken</td><td class="preco">15,00</td></tr>
-  <tr><td>Heineken (zero álcool)</td><td class="preco">15,00</td></tr>
-  <tr><td>Corona</td><td class="preco">16,00</td></tr>
-  <tr><td>Corona (zero álcool)</td><td class="preco">16,00</td></tr>
-</table>
+      <div class="bg-teal-50/70 p-5 rounded-2xl border border-teal-100/60 shadow-sm">
+        <h3 class="font-display text-2xl font-bold brand-color tracking-wide uppercase mb-1">BALDES</h3>
+        <p class="text-xs font-bold text-slate-700/80 uppercase tracking-wider mb-4 border-b border-teal-200/60 pb-2 inline-block">4 UNIDADES</p>
+        <div class="space-y-3 text-base">
+          <div class="flex justify-between items-center border-b border-teal-100/50 pb-3">
+            <span class="font-semibold text-slate-800 pr-4">Heineken 600ml</span>
+            <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 69,90</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-teal-100/50 pb-3">
+            <span class="font-semibold text-slate-800 pr-4">Original 600ml</span>
+            <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 61,90</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-teal-100/50 pb-3">
+            <span class="font-semibold text-slate-800 pr-4">Amstel 600ml</span>
+            <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 54,90</span>
+          </div>
+          <div class="flex justify-between items-center border-b border-teal-100/50 pb-3">
+            <span class="font-semibold text-slate-800 pr-4">Corona Long Neck</span>
+            <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 54,90</span>
+          </div>
+           <div class="flex justify-between items-center">
+            <span class="font-semibold text-slate-800 pr-4">Heineken Long Neck</span>
+            <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 50,90</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<h2>CERVEJAS 600ML</h2>
-<table>
-  <tr><td>Original</td><td class="preco">18,00</td></tr>
-</table>
+    <!-- 5 - PETISCOS (Preços alinhados) -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">PETISCOS</h2>
+      <div class="space-y-4">
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Batata Frita da Casa</span><p class="text-sm text-slate-500 mt-1">Fininhas e crocantes. Acompanha molho especial.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 32,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Batata com Cheddar e Bacon</span><p class="text-sm text-slate-500 mt-1">Batata frita crocante coberta com cheddar cremoso e bacon.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 42,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Dadinho de Tapioca</span><p class="text-sm text-slate-500 mt-1">250g · Crocante por fora, macio por dentro. Acompanha molho Sweet chilli.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 35,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Coxinha Sem Massa</span><p class="text-sm text-slate-500 mt-1">6 unidades · 100% frango desfiado. Acompanha molho especial.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 35,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Bolinho de Pulled Pork</span><p class="text-sm text-slate-500 mt-1">6 unidades crocantes com recheio artesanal. Acompanha molho especial.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 35,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Chicken Bites</span><p class="text-sm text-slate-500 mt-1">500g de frango empanado, dourado e crocante. Acompanha molho Sweet chilli.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 42,00</span>
+        </div>
 
-<h2>OUTROS</h2>
-<table>
-  <tr><td>Água</td><td class="preco">6,00</td></tr>
-  <tr><td>Água c/ Gás</td><td class="preco">7,00</td></tr>
-  <tr><td>Refrigerantes Lata</td><td class="preco">8,00</td></tr>
-  <tr><td>Suco Del Valle Lata</td><td class="preco">9,00</td></tr>
-  <tr><td>Smirnoff Ice</td><td class="preco">16,00</td></tr>
-  <tr><td>Skol Beats Long</td><td class="preco">16,00</td></tr>
-  <tr><td>Redbull</td><td class="preco">20,00</td></tr>
-</table>
+        <div class="flex flex-col sm:flex-row justify-between items-start border-b border-slate-50 pb-3 bg-amber-50/80 p-4 rounded-xl -mx-1 relative border border-amber-100/50">
+          <div class="flex flex-wrap items-center gap-2 mb-1 sm:mb-0 pr-4">
+            <span class="inline-block bg-amber-400 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">⭐ Mais pedido</span>
+            <span class="font-bold text-slate-800 text-base">Meia Batata + Meia Chicken</span>
+          </div>
+          <div class="w-full sm:w-auto flex justify-between items-center mt-1 sm:mt-0">
+            <p class="text-sm text-slate-500 pr-4">300g de frango + 300g de batatas fritas. Acompanha molho Sweet chilli.</p>
+            <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 40,00</span>
+          </div>
+        </div>
 
-<h2>PETISCOS (ESPETOS)</h2>
-<table>
-  <tr><td>Espeto de Carne</td><td class="preco">12,00</td></tr>
-  <tr><td>Espeto de Frango</td><td class="preco">12,00</td></tr>
-  <tr><td>Espeto de Linguiça</td><td class="preco">12,00</td></tr>
-</table>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Calabresa Acebolada</span><p class="text-sm text-slate-500 mt-1">Calabresa frita com cebola salteada. Acompanha molho da casa.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 38,00</span>
+        </div>
+        <div class="flex justify-between items-start">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Porção Mista</span><p class="text-sm text-slate-500 mt-1">Fritas crocantes + calabresa acebolada.</p></div>
+          <span class="font-bold brand-color text-base whitespace-nowrap shrink-0">R$ 38,00</span>
+        </div>
+      </div>
+    </section>
 
-<h2>PETISCOS (ESPETOS)</h2>
-<table>
-  <tr><td>Espeto de Carne</td><td class="preco">12,00</td></tr>
-  <tr><td>Espeto de Frango</td><td class="preco">12,00</td></tr>
-  <tr><td>Espeto de Linguiça</td><td class="preco">12,00</td></tr>
-</table>
+    <!-- 6 - GARRAFAS DE DESTILADOS -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">GARRAFAS DE DESTILADOS</h2>
+      <div class="space-y-2 text-base">
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Gin Beefeater Pink</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 289,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Gin Beefeater Tradicional</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 269,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Gin Tanqueray London</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 289,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Johnnie Walker Black Label 1L</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 399,90</span></div>
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Jack Daniel's Tradicional 1L</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 310,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Jack Daniel's Apple 1L</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 350,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Grey Goose</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 319,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 py-2.5"><span class="font-bold text-slate-800 pr-4">Vodka Smirnoff</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 119,00</span></div>
+        <div class="flex justify-between py-2.5"><span class="font-bold text-slate-800 pr-4">Vodka Askov</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 79,00</span></div>
+      </div>
+    </section>
 
-<h2>PETISCOS (PORÇÕES)</h2>
-<table>
-  <tr><td>Batata Frita da Casa<br><span class="obs">Fininhas e crocantes. Acompanha molho especial.</span></td><td class="preco">32,00</td></tr>
-  <tr><td>Batata com Cheddar e Bacon<br><span class="obs">Batata frita crocante coberta com cheddar cremoso e bacon.</span></td><td class="preco">42,00</td></tr>
-  <tr><td>Dadinho de Tapioca<br><span class="obs">250g. Crocante por fora, macio por dentro. Ac. molho Sweet chilli.</span></td><td class="preco">35,00</td></tr>
-  <tr><td>Coxinha Sem Massa<br><span class="obs">6 unidades. 100% frango desfiado. Acompanha molho especial.</span></td><td class="preco">35,00</td></tr>
-  
-  <tr><td>Chicken Bites<br><span class="obs">500g de frango empanado e crocante. Acompanha molho Sweet chilli.</span></td><td class="preco">42,00</td></tr>
-  <tr><td>Meia Batata + Meia Chicken<br><span class="obs">300g frango + 300g fritas. Acompanha molho Sweet chilli.</span></td><td class="preco">40,00</td></tr>
-  <tr><td>Calabresa Acebolada<br><span class="obs">Calabresa frita com cebola salteada. Acompanha molho da casa.</span></td><td class="preco">38,00</td></tr>
-  <tr><td>Porção Mista<br><span class="obs">Fritas crocantes + calabresa acebolada.</span></td><td class="preco">38,00</td></tr>
-</table>
+    <!-- 7 - COMBOS -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">COMBOS</h2>
+      <div class="space-y-6">
+        <div>
+          <h3 class="font-bold brand-color text-sm uppercase tracking-wider mb-3 pl-3 py-1 border-l-4 border-teal-500 bg-teal-50/60 rounded-r-md">Gin + Energético + Bandeja de Frutas</h3>
+          <div class="space-y-2 text-base">
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Tanqueray London + 4 Red Bull</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 359,00</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Beefeater + 4 Red Bull</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 339,00</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Beefeater Pink + 4 Red Bull</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 359,00</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold brand-color text-sm uppercase tracking-wider mb-3 pl-3 py-1 border-l-4 border-teal-500 bg-teal-50/60 rounded-r-md">Gin + Tônica + Bandeja de Frutas</h3>
+          <div class="space-y-2 text-base">
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Tanqueray London + 4 Tônicas</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 299,00</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Beefeater + 4 Tônicas</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 289,00</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Beefeater Pink + 4 Tônicas</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 299,00</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold brand-color text-sm uppercase tracking-wider mb-3 pl-3 py-1 border-l-4 border-teal-500 bg-teal-50/60 rounded-r-md">Whisky + Energético + Gelo de Sabor</h3>
+          <div class="space-y-2 text-base">
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Jack Daniel's + 5 Energéticos</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 389,90</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Jack Daniel's Apple + 5 Energéticos</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 409,90</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Black Label + 5 Energéticos</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 460,00</span></div>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-bold brand-color text-sm uppercase tracking-wider mb-3 pl-3 py-1 border-l-4 border-teal-500 bg-teal-50/60 rounded-r-md">Vodka + Energético ou Suco + Bandeja de Frutas</h3>
+          <div class="space-y-2 text-base">
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Grey Goose + 5 Energéticos ou Suco</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 385,00</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Smirnoff + 5 Energéticos ou Suco</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 189,90</span></div>
+            <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Askov + 5 Energéticos ou Suco</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 149,90</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<h2>ESSÊNCIAS</h2>
-<div class="essencia-box">
-  Melancia • Menta • Strong mint • Uva • Tuttifrutti
-</div>
+    <!-- 8 - DOSES -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">DOSES</h2>
+      <p class="text-sm text-slate-500 mb-4">• 150ml • Servido com gelo de sabor em copo de 700ml • Adicione Red Bull à sua dose + R$ 19,00</p>
+      <div class="space-y-2 text-base">
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Gin Beefeater</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 39,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Gin Beefeater Pink</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 41,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Vodka Smirnoff</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 24,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Jack Daniel's</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 42,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Jack Daniel's Apple</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 47,00</span></div>
+        <div class="flex justify-between pb-2.5"><span class="pr-4">Johnnie Walker Black Label</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 49,00</span></div>
+      </div>
+    </section>
+
+    <!-- 9 - SHOTS -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-2 mb-5 border-b-2 border-teal-500">SHOTS</h2>
+      <div class="space-y-2 text-base">
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Tequila</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 15,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Canelinha da Rocha</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 10,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Bananazinha</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 12,00</span></div>
+        <div class="flex justify-between border-b border-slate-50 pb-2.5"><span class="pr-4">Ballena</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 26,00</span></div>
+        <div class="flex justify-between pb-2.5"><span class="pr-4">Licor 43</span><span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 29,90</span></div>
+      </div>
+    </section>
+
+    <!-- 10 - BEBIDAS -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <h2 class="font-display text-2xl font-bold brand-color pb-1 mb-4 border-b-2 border-teal-500">BEBIDAS</h2>
+      <p class="text-slate-500 italic text-sm -mt-3 mb-6">Refrescantes e energéticos</p>
+      <div class="space-y-3 text-base">
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <span class="font-bold text-slate-800 pr-4">Água Mineral</span>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 6,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <span class="font-bold text-slate-800 pr-4">Água com Gás</span>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 6,90</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <span class="font-bold text-slate-800 pr-4">Água Tônica</span>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 8,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <span class="font-bold text-slate-800 pr-4">Del Valle (Lata)</span>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 9,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Refrigerante (Lata)</span><p class="text-sm text-slate-500 mt-1">Coca-Cola · Coca-Cola Zero · Guaraná · Guaraná Zero · Fanta Uva</p></div>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 8,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <span class="font-bold text-slate-800 pr-4">Red Bull</span>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 19,00</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <span class="font-bold text-slate-800 pr-4">Smirnoff Ice</span>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 15,99</span>
+        </div>
+        <div class="flex justify-between items-start border-b border-slate-50 pb-3">
+          <span class="font-bold text-slate-800 pr-4">Skol Beats</span>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 15,99</span>
+        </div>
+        <div class="flex justify-between items-start">
+          <div class="pr-4"><span class="font-bold text-slate-800 text-base">Xeque Mate</span><p class="text-sm text-slate-500 mt-1">Servido em copo de 500ml com gelo e limão</p></div>
+          <span class="font-bold brand-color whitespace-nowrap shrink-0">R$ 20,00</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 - NARGUILÉ -->
+    <section class="card-box bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+      <div class="text-center mb-5">
+        <h2 class="font-display text-3xl font-bold text-gold tracking-wider uppercase mb-2">NARGUILÉ</h2>
+        <p class="text-slate-500 italic font-light text-sm tracking-wide">Momento de relaxar</p>
+        <div class="w-12 h-0.5 bg-gold mx-auto mt-3 rounded-full"></div>
+      </div>
+      <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-200 pb-4">
+        <div class="w-full">
+          <h3 class="font-bold text-lg text-slate-800 mb-2">Sessão completa</h3>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
+            <span>🍓 Morango &amp; Laranja</span> · 
+            <span>🍓 Tutti Frutti</span> · 
+            <span>🍎 Duas Maçãs</span> · 
+            <span>🍇 Frutas Roxas</span> · 
+            <span>🍏 Frutas Verdes</span> · 
+            <span>🍉 Melancia</span> · 
+            <span>🥝 Fresh Passion</span> · 
+            <span>🍋 Yellow</span> · 
+            <span>🌿 Menta</span>
+          </div>
+        </div>
+        <span class="font-bold text-gold text-lg whitespace-nowrap shrink-0 mt-3 sm:mt-0">R$ 30,00</span>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-slate-400 text-xs mt-12 px-4">
+    <p>© SUBLIME BAR — Todos os direitos reservados</p>
+  </footer>
 
 </body>
 </html>
